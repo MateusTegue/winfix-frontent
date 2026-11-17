@@ -24,7 +24,6 @@ export function LoginForm({ onLogin }: LoginFormProps) {
       setError("Ingresa un correo electrónico válido.");
       return;
     }
-
     setError("");
     setIsSubmitting(true);
     try {
