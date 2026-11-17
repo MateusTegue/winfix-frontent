@@ -1,0 +1,22 @@
+{
+  "name": "soporte-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --parallel --filter @soporte/admin-portal --filter client-panel dev",
+    "dev:admin": "pnpm --filter @soporte/admin-portal dev",
+    "dev:client": "pnpm --filter client-panel dev",
+    "build": "pnpm --parallel --filter @soporte/admin-portal --filter client-panel build",
+    "build:admin": "pnpm --filter @soporte/admin-portal build",
+    "build:client": "pnpm --filter client-panel build",
+    "start": "pnpm --parallel --filter @soporte/admin-portal --filter client-panel start",
+    "start:admin": "pnpm --filter @soporte/admin-portal start",
+    "start:client": "pnpm --filter client-panel start",
+    "lint": "pnpm --filter @soporte/admin-portal lint",
+    "lint:client": "pnpm --filter client-panel lint"
+  },
+  "packageManager": "pnpm@12.11.2",
+  "dependencies": {
+    "nextjs-toast-notify": "^1.62.0"
+  }
+}

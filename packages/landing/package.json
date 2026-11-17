@@ -1,0 +1,23 @@
+{
+  "name": "@soporte/landing",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    ".": "./src/LandingPage.tsx",
+    "./bootstrap-template.css": "./src/bootstrap-template.css",
+    "./bootstrap-icons-template.css": "./src/bootstrap-icons-template.css",
+    "./landing-template.css": "./src/landing-template.css"
+  },
+  "types": "./src/LandingPage.tsx",
+  "dependencies": {
+    "lucide-react": "^1.54.0"
+  },
+  "peerDependencies": {
+    "next": "^16.0.0",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0"
+  }
+}

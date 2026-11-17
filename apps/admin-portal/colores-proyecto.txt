@@ -1,0 +1,89 @@
+PALETA DE COLORES - Wanfix
+============================
+
+Esta paleta se utilizará en toda la interfaz de Wanfix para mantener una
+identidad visual consistente en el sistema de soporte técnico y
+telecomunicaciones.
+
+
+1. SIDEBAR
+   Color: Azul marino muy oscuro
+   HEX: #111827
+
+   Usar para:
+   - Fondo principal del Sidebar.
+   - Menú lateral de navegación.
+   - Elementos estructurales oscuros de la interfaz.
+   - Contenedores secundarios dentro del Sidebar.
+
+
+2. FONDO PRINCIPAL
+   Color: Gris azulado claro
+   HEX: #F1F5F9
+
+   Usar para:
+   - Fondo principal del dashboard.
+   - Área de contenido detrás de las tarjetas.
+   - Páginas internas y zonas amplias de la aplicación.
+   - Separar visualmente el contenido del Sidebar.
+
+
+3. TARJETAS Y FORMULARIOS
+   Color: Blanco
+   HEX: #FFFFFF
+
+   Usar para:
+   - Tarjetas de información.
+   - Formularios.
+   - Paneles y modales.
+   - Campos de entrada.
+   - Superficies que necesiten destacar sobre el fondo principal.
+
+
+4. ACCIONES PRINCIPALES
+   Color: Azul eléctrico
+   HEX: #087BFF
+
+   Usar para:
+   - Botones principales.
+   - Opción activa del Sidebar.
+   - Enlaces y acciones importantes.
+   - Iconos destacados.
+   - Avatares y elementos de identidad visual.
+   - Indicadores de progreso o datos relevantes.
+
+
+5. TEXTO PRINCIPAL
+   Color: Azul casi negro
+   HEX: #0F172A
+
+   Usar para:
+   - Títulos.
+   - Encabezados.
+   - Texto principal sobre fondos claros.
+   - Nombres de secciones y datos importantes.
+
+
+6. TEXTO SECUNDARIO
+   Color: Gris azulado
+   HEX: #64748B
+
+   Usar para:
+   - Descripciones.
+   - Subtítulos.
+   - Texto de apoyo.
+   - Etiquetas secundarias.
+   - Información de menor jerarquía visual.
+   - Estados deshabilitados o menos relevantes.
+
+
+REGLAS GENERALES
+================
+
+- Usar #0F172A para el texto principal sobre fondos claros.
+- Usar #FFFFFF para texto sobre el Sidebar #111827 o sobre botones azules.
+- Usar #087BFF para acciones interactivas y estados activos.
+- Usar #64748B para texto secundario, evitando usarlo en títulos.
+- Usar #F1F5F9 como fondo general para no competir visualmente con el contenido.
+- Usar #FFFFFF en tarjetas y formularios para crear contraste y claridad.
+- Evitar introducir colores adicionales sin una necesidad funcional o de accesibilidad.

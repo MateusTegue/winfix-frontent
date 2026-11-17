@@ -1,0 +1,22 @@
+{
+  "name": "@soporte/auth",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./roles": "./src/roles.ts",
+    "./server": "./src/server.ts"
+  },
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@soporte/types": "workspace:*",
+    "axios": "^1.20.0",
+    "jose": "^6.2.12"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0"
+  }
+}
