@@ -251,6 +251,9 @@ importers:
       '@soporte/auth':
         specifier: workspace:*
         version: link:../../packages/auth
+      '@soporte/landing':
+        specifier: workspace:*
+        version: link:../../packages/landing
       '@soporte/types':
         specifier: workspace:*
         version: link:../../packages/types
