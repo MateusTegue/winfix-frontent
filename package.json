@@ -17,6 +17,7 @@
   },
   "packageManager": "pnpm@12.11.2",
   "dependencies": {
+    "next": "16.4.2",
     "nextjs-toast-notify": "^1.62.0"
   }
 }
