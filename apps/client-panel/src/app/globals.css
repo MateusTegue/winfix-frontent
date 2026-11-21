@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @source "../../../../packages/auth/src";
+@source "../../../../packages/landing/src";
 
 :root {
   --background: #ffffff;

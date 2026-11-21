@@ -3,10 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "exports": {
-    ".": "./src/LandingPage.tsx",
-    "./bootstrap-template.css": "./src/bootstrap-template.css",
-    "./bootstrap-icons-template.css": "./src/bootstrap-icons-template.css",
-    "./landing-template.css": "./src/landing-template.css"
+    ".": "./src/LandingPage.tsx"
   },
   "types": "./src/LandingPage.tsx",
   "dependencies": {
