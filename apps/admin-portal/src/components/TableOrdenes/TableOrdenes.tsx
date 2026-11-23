@@ -1,9 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
+import { useAppointments } from "./AppointmentsContext";
+
 import { Card } from "@/components/ui/card";
 import { Table } from "@/components/ui/table";
-import { getAllServiceAppointments } from "@/services/servicesAppointment";
+
 import type { ServiceAppointment } from "@/types/types";
 import { Pencil, X } from "lucide-react";
 import { EditServiceAppointmentForm } from "@/components/EditServiceAppointmentForm/EditServiceAppointmentForm";
@@ -13,39 +15,15 @@ import { ServiceAppointmentsTable } from "./ServiceAppointmentsTable";
 import { ServiceAppointmentsTableHeader } from "./ServiceAppointmentsTableHeader";
 
 export const TableOrdenes = () => {
-  const [appointments, setAppointments] = useState<ServiceAppointment[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { visibleAppointments, isLoading, error, loadAppointments } = useAppointments();
   const [editingAppointment, setEditingAppointment] = useState<ServiceAppointment | null>(null);
 
-  const loadAppointments = useCallback(async () => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      setAppointments(await getAllServiceAppointments());
-    } catch (requestError) {
-      setError(
-        requestError instanceof Error
-          ? requestError.message
-          : "No fue posible cargar las solicitudes.",
-      );
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    async function loadInitialAppointments() {
-      await loadAppointments();
-    }
-
-    void loadInitialAppointments();
-  }, [loadAppointments]);
-
   return (
+    <>
+
     <Card className="min-h-0 flex-1 overflow-hidden rounded-xl border border-slate-200/80 bg-white py-0 shadow-sm">
       <ServiceAppointmentsHeader
-        appointmentCount={appointments.length}
+        appointmentCount={visibleAppointments.length}
         isLoading={isLoading}
         error={error}
       />
@@ -53,7 +31,7 @@ export const TableOrdenes = () => {
         <Table className="min-w-[1100px] table-fixed">
           <ServiceAppointmentsTableHeader />
           <ServiceAppointmentsTable
-            appointments={appointments}
+            appointments={visibleAppointments}
             isLoading={isLoading}
             error={error}
             onEdit={setEditingAppointment}
@@ -61,7 +39,7 @@ export const TableOrdenes = () => {
         </Table>
       </div>
       <ServiceAppointmentsFooter
-        appointmentCount={appointments.length}
+        appointmentCount={visibleAppointments.length}
         isLoading={isLoading}
         error={error}
       />
@@ -106,5 +84,6 @@ export const TableOrdenes = () => {
         </div>
       )}
     </Card>
+    </>
   );
 };

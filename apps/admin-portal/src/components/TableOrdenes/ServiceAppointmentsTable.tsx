@@ -73,10 +73,10 @@ export function ServiceAppointmentsTable({
                 <CalendarDays className="size-6 text-slate-400" />
               </div>
               <p className="text-sm font-semibold text-slate-800">
-                No hay solicitudes pendientes
+                No hay solicitudes para mostrar
               </p>
               <p className="mt-1 text-xs text-slate-500">
-                Las nuevas solicitudes aparecerán aquí.
+                Prueba ajustando los criterios de búsqueda o filtro.
               </p>
             </div>
           </TableCell>

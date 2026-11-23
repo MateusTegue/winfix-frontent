@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { X } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
 import { getServiceAppointmentsByDate } from "@/services/servicesAppointment";
 import type { ServiceAppointment } from "@/types/types";
@@ -34,6 +35,7 @@ function getClientName(appointment: ServiceAppointment) {
 export function ScheduleCalendar() {
   const [selectedDate, setSelectedDate] = useState<Date>(() => new Date());
   const [selectedAppointments, setSelectedAppointments] = useState<ServiceAppointment[]>([]);
+  const [selectedAppointment, setSelectedAppointment] = useState<ServiceAppointment | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -67,8 +69,34 @@ export function ScheduleCalendar() {
   }, [selectedDate]);
 
   return (
-    <div className="grid min-h-0 flex-1 gap-4 overflow-hidden lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.7fr)]">
-      <section className="min-h-0 overflow-hidden rounded-none border border-slate-200/80 bg-white shadow-sm">
+    <div className="grid min-h-0 flex-1 gap-4 overflow-y-auto lg:overflow-hidden lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.7fr)]">
+      <section className="min-h-0 overflow-y-auto rounded-none border border-slate-200/80 bg-white shadow-sm">
+        {selectedAppointment ? (
+          <div key={selectedAppointment.id} className="relative p-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-3 motion-safe:duration-300">
+            <div className="mx-auto w-full max-w-2xl">
+            <div className="flex items-start justify-between gap-4">
+              <div><p className="text-xs font-medium uppercase tracking-wide text-[#087BFF]">Agenda</p><h2 className="mt-1 text-xl font-semibold text-slate-900">Detalle de la solicitud</h2></div>
+              <button type="button" onClick={() => setSelectedAppointment(null)} aria-label="Cerrar detalle y volver al calendario" className="absolute right-6 top-6 rounded-md p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"><X className="size-5" /></button>
+            </div>
+            <dl className="mt-6 grid gap-5 sm:grid-cols-2">
+              {[
+                ["Servicio", selectedAppointment.service?.name ?? "No disponible"],
+                ["Cliente", getClientName(selectedAppointment)],
+                ["Correo", selectedAppointment.user?.email],
+                ["Teléfono", [selectedAppointment.user?.codePhone, selectedAppointment.user?.phone].filter(Boolean).join(" ")],
+                ["Fecha y hora", new Date(selectedAppointment.requestedDate).toLocaleString("es-CO", { dateStyle: "long", timeStyle: "short" })],
+                ["Estado", formatStatus(selectedAppointment.status)],
+                ["Dirección", selectedAppointment.address],
+                ["Identificador", selectedAppointment.id],
+                ["Descripción", selectedAppointment.description],
+                ["Notas del administrador", selectedAppointment.adminNotes],
+              ].map(([label, value]) => (
+                <div key={label} className="min-w-0"><dt className="text-sm font-medium text-slate-500">{label}</dt><dd className="mt-1 whitespace-pre-wrap break-words text-sm text-slate-900">{value || "No disponible"}</dd></div>
+              ))}
+            </dl>
+            </div>
+          </div>
+        ) : (<div className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-left-3 motion-safe:duration-300">
         <Calendar
           mode="single"
           selected={selectedDate}
@@ -83,9 +111,10 @@ export function ScheduleCalendar() {
             {isLoading ? "—" : selectedAppointments.length}
           </p>
         </div>
+        </div>)}
       </section>
 
-      <section className="min-h-0 overflow-hidden rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm">
+      <section className="min-h-0 overflow-y-auto rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm">
         <div className="mb-5">
           <p className="text-xs font-medium uppercase tracking-wide text-[#087BFF]">Agenda</p>
           <h1 className="mt-1 text-lg font-semibold text-[#0F172A]">
@@ -112,7 +141,7 @@ export function ScheduleCalendar() {
         ) : (
           <div className="flex flex-col gap-3">
             {selectedAppointments.map((appointment) => (
-              <article key={appointment.id} className="rounded-lg border border-slate-200 p-4">
+              <button type="button" key={appointment.id} onClick={() => setSelectedAppointment(appointment)} aria-pressed={selectedAppointment?.id === appointment.id} className="w-full rounded-lg border border-slate-200 p-4 text-left transition-colors hover:border-blue-300 hover:bg-blue-50/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 aria-pressed:border-blue-500 aria-pressed:bg-blue-50">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-sm font-semibold text-slate-800">
@@ -131,7 +160,7 @@ export function ScheduleCalendar() {
                   })}{" "}
                   · {appointment.id}
                 </p>
-              </article>
+              </button>
             ))}
           </div>
         )}
